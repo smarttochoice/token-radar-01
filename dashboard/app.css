@@ -49,7 +49,7 @@ thead th:hover { color: var(--text); }
 tbody tr { cursor: pointer; }
 tbody tr:hover { background: var(--surface2); }
 tbody tr.sel { background: var(--accent-soft); }
-.num { text-align: right; }
+.num { text-align: right; white-space: nowrap; }
 .pos { color: var(--live); }
 .neg { color: var(--danger); }
 .name { font-weight: 600; }
@@ -57,6 +57,7 @@ tbody tr.sel { background: var(--accent-soft); }
 .badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 7px; border-radius: 20px; margin-left: 8px; vertical-align: 1px; }
 .badge.w { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
 .badge.e { background: rgba(57,197,207,0.12); color: var(--early); border: 1px solid var(--early); }
+.detail { scroll-margin-top: 12px; }
 .detail h2 { font-size: 22px; }
 .detail .meta { color: var(--muted); margin: 2px 0 12px; }
 .detail .big { font-size: 28px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
