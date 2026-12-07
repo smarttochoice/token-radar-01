@@ -3,12 +3,89 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Radar: pre-token protocols ranked by implied value</title>
+<title>Token Radar — pre-token protocols, ranked by implied value</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#board">Skip to the board</a>
-<main id="board" tabindex="-1" aria-busy="true"><p class="loading">Loading the radar…</p></main>
+<header class="head">
+  <div class="head-top">
+    <div>
+      <h1>Token Radar</h1>
+      <p class="sub">Pre-token protocols, ranked by implied value — the watchlist is the floor, the early radar is the find.</p>
+    </div>
+    <div class="asof"><span>Snapshot</span><strong id="asof">—</strong></div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<main>
+  <section class="panel controls" aria-label="Board controls">
+    <label>Search <input id="q" type="search" placeholder="name or slug" autocomplete="off"></label>
+    <label>Category <select id="cat"><option value="">All categories</option></select></label>
+    <label>Set <select id="set">
+      <option value="all">All rows</option>
+      <option value="watchlist">Watchlist only</option>
+      <option value="early">Early only</option>
+    </select></label>
+    <label>Sort <select id="sort">
+      <option value="implied">Implied value ↓</option>
+      <option value="tvl">TVL ↓</option>
+      <option value="growth">7-day change ↓</option>
+      <option value="age">Age ↓</option>
+      <option value="name">Name A–Z</option>
+    </select></label>
+    <span class="count" id="count"></span>
+  </section>
+
+  <section class="panel detail" id="detail" hidden aria-label="Protocol detail"></section>
+
+  <section class="panel" aria-label="Ranked board">
+    <table id="board">
+      <thead><tr>
+        <th data-k="rank">#</th>
+        <th data-k="name">Protocol</th>
+        <th data-k="category">Category</th>
+        <th data-k="tvl" class="num">TVL</th>
+        <th data-k="growth" class="num">7-day</th>
+        <th data-k="age" class="num">Age</th>
+        <th data-k="implied" class="num">Implied value</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <section class="panel" aria-label="Live tokens">
+    <h2>Live tokens — already trading, not ranked</h2>
+    <p class="note">These protocols have a token, so the market has already priced them. They are the comparables the model is built from — not board rows.</p>
+    <table id="live">
+      <thead><tr>
+        <th>Protocol</th><th>Category</th>
+        <th class="num">TVL</th><th class="num">Market cap</th><th class="num">Mcap / TVL</th><th class="num">7-day</th>
+      </tr></thead>
+      <tbody id="liveRows"></tbody>
+    </table>
+  </section>
+
+  <section class="panel" aria-label="How the value is computed">
+    <h2>How the implied value is computed</h2>
+    <p class="note">One formula scores every row — no protocol is named by hand. The category multiple comes from this snapshot's own live-token protocols: the median mcap/TVL of live protocols in the same category (at least 3 live protocols; otherwise the overall live median). Each multiple is clamped to 0.08–0.80. The table below shows every category's comparables and the multiple actually used.</p>
+    <p class="formula">implied = TVL × category&nbsp;multiple × (1 + growth × 0.5) × maturity × chains × early</p>
+    <ul class="factors">
+      <li><strong>growth</strong> — the 7-day change, clamped to −60%…+120%.</li>
+      <li><strong>maturity</strong> — 0.6 + min(age, 1095 days) / 1095 × 0.4; age unknown counts as 365 days.</li>
+      <li><strong>chains</strong> — 1 + min(chains, 10) × 0.01.</li>
+      <li><strong>early</strong> — ×1.10 when a protocol is under 180 days old and growing over 20% in 7 days.</li>
+    </ul>
+    <table id="mults">
+      <thead><tr><th>Category</th><th class="num">Live comparables</th><th class="num">Median mcap/TVL</th><th class="num">Multiple used</th><th>Source</th></tr></thead>
+      <tbody id="multRows"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <p>Source: <span id="source">—</span> · Snapshot <span id="asof2">—</span> · Model <span id="model">—</span> · Board and data are generated from the snapshot; nothing here is fetched live.</p>
+</footer>
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
