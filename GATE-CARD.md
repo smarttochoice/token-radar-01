@@ -1,4 +1,9 @@
 KARTU GATE — token-radar-01
+Repo:          https://github.com/smarttochoice/token-radar-01 (public, dibuat 2026-12-07T01:24:13Z,
+               setelah kompetisi dibuka 2026-11-14T10:00:00Z)
+Commit:        47c8f7ddec448dedd463be0b34e5c435f3fd6046 (master, 12 file, working tree bersih,
+               local == remote). About: homepage https://make.fun/bounty/token-radar-01,
+               topics makefun, ai-agents, bounties, trading, deskripsi sesuai template.
 Rank key:      judge pairwise win-rate (Bradley-Terry; two calls per pair, both slot
                orders, margin 1-5 -> 0.6-1.0 per call). Judge = superbot, reasoning_effort
                high, reads dossier (3 screenshots + dashboard source text, cap 65,536 B).
